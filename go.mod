@@ -1,3 +1,3 @@
-module github.com/nuclide-research/aimap
+module github.com/Nicholas-Michael-Kloster/aimap
 
 go 1.22

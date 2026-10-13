@@ -1,16 +1,15 @@
 <h1 align="center">
-  <img src="banner.png" alt="aimap" width="600px">
+  <img src="docs/banner.png" alt="aimap" width="600px">
   <br>
 </h1>
 
 <h4 align="center">A fast vulnerability scanner for AI and machine-learning infrastructure.</h4>
 
 <p align="center">
-  <a href="https://github.com/nuclide-research/aimap/releases"><img src="https://img.shields.io/github/v/release/nuclide-research/aimap?style=flat-square" alt="release"></a>
-  <a href="https://github.com/nuclide-research/aimap/blob/main/LICENSE"><img src="https://img.shields.io/github/license/nuclide-research/aimap?style=flat-square" alt="license"></a>
-  <a href="https://golang.org"><img src="https://img.shields.io/badge/go-1.21%2B-00ADD8?style=flat-square&logo=go" alt="go"></a>
-  <a href="https://github.com/nuclide-research/aimap/releases"><img src="https://img.shields.io/github/downloads/nuclide-research/aimap/total?style=flat-square" alt="downloads"></a>
-  <a href="https://nuclide-research.com"><img src="https://img.shields.io/badge/by-NuClide-blue?style=flat-square" alt="NuClide"></a>
+  <a href="https://github.com/Nicholas-Michael-Kloster/aimap/releases"><img src="https://img.shields.io/github/v/release/Nicholas-Michael-Kloster/aimap?style=flat-square" alt="release"></a>
+  <a href="https://github.com/Nicholas-Michael-Kloster/aimap/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Nicholas-Michael-Kloster/aimap?style=flat-square" alt="license"></a>
+  <a href="https://golang.org"><img src="https://img.shields.io/badge/go-1.22%2B-00ADD8?style=flat-square&logo=go" alt="go"></a>
+  <a href="https://github.com/Nicholas-Michael-Kloster/aimap/releases"><img src="https://img.shields.io/github/downloads/Nicholas-Michael-Kloster/aimap/total?style=flat-square" alt="downloads"></a>
 </p>
 
 <p align="center">
@@ -23,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="screenshot-summary.png" alt="aimap-run">
+  <img src="docs/screenshot-summary.png" alt="aimap-run">
 </p>
 
 ---
@@ -34,7 +33,7 @@ Generic port scanners stop at the open port. aimap reads the service behind it. 
 
 # Features
 
-![aimap-flow](screenshot-fingerprinting.png)
+![aimap-flow](docs/screenshot-fingerprinting.png)
 
 - 218 service fingerprints across LLM runtimes, vector databases, ML platforms, agent frameworks, model servers, MCP, observability, medical AI, and code assistants
 - 62 dedicated deep enumerators that pull data behind the banner, not just identify the banner
@@ -50,18 +49,18 @@ Generic port scanners stop at the open port. aimap reads the service behind it. 
 # Installation
 
 ```bash
-go install -v github.com/nuclide-research/aimap@latest
+go install -v github.com/Nicholas-Michael-Kloster/aimap@latest
 ```
 
 Or build from source:
 
 ```bash
-git clone https://github.com/nuclide-research/aimap
+git clone https://github.com/Nicholas-Michael-Kloster/aimap
 cd aimap
 go build -o aimap .
 ```
 
-Pre-built Linux amd64 and arm64 binaries are on the [releases page](https://github.com/nuclide-research/aimap/releases). Requires Go 1.21 or later.
+Pre-built Linux amd64 and arm64 binaries are on the [releases page](https://github.com/Nicholas-Michael-Kloster/aimap/releases). Requires Go 1.22 or later.
 
 # Usage
 
@@ -208,14 +207,10 @@ See [`aimap-profile/README.md`](aimap-profile/README.md).
 
 aimap does not authenticate to services, submit forms, POST data, execute exploits, or modify anything on a target. All probes are read-only HTTP GETs and TCP connects. It is an active scanner. It makes real connections. Only scan systems you own or have explicit written authorization to test.
 
-# Our other projects
+# Related tools
 
-- [VisorLog](https://github.com/nuclide-research/visorlog) — finding ledger and ingest pipeline for AI-infra reports
-- [VisorGraph](https://github.com/nuclide-research/visorgraph) — cert-pivot to operator attribution
-- [tiptoe](https://github.com/nuclide-research/tiptoe) — quiet, congestion-controlled assessment for AI infrastructure
-- [BARE](https://github.com/nuclide-research/BARE) — semantic exploit-module ranking over scanner findings
-- [recongraph](https://github.com/nuclide-research/recongraph) — typed provenance graph for multi-source recon
+- [BARE](https://github.com/Nicholas-Michael-Kloster/BARE) — offline semantic exploit-module ranking over scanner findings
 
 # License
 
-MIT. Part of the NuClide toolchain. Contact: [nuclide-research.com](https://nuclide-research.com)
+MIT.
