@@ -7,6 +7,7 @@ import (
 	"io"
 	"net"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 )
@@ -368,10 +369,21 @@ func parseTargets(input string) []string {
 	return []string{input}
 }
 
+// maxCIDRHostBits caps CIDR expansion at /16 (65,536 hosts). A /8 = 16M hosts
+// and a /0 = 4B hosts would exhaust memory before the first packet is sent.
+const maxCIDRHostBits = 16
+
 func expandCIDR(cidr string) []string {
 	ip, ipnet, err := net.ParseCIDR(cidr)
 	if err != nil {
 		return []string{cidr}
+	}
+	ones, bits := ipnet.Mask.Size()
+	hostBits := bits - ones
+	if hostBits > maxCIDRHostBits {
+		fmt.Fprintf(os.Stderr, "[!] CIDR %s would expand to %d hosts — exceeds the %d-host limit (use a /%d or smaller prefix)\n",
+			cidr, 1<<hostBits, 1<<maxCIDRHostBits, bits-maxCIDRHostBits)
+		os.Exit(2)
 	}
 	var ips []string
 	for ip := ip.Mask(ipnet.Mask); ipnet.Contains(ip); incIP(ip) {

@@ -3160,7 +3160,7 @@ func openClawWSProbe(host string, port int, useTLS bool, timeout time.Duration) 
 		conn, err = tls.DialWithDialer(
 			&net.Dialer{Timeout: timeout},
 			"tcp", addr,
-			&tls.Config{InsecureSkipVerify: true},
+			&tls.Config{InsecureSkipVerify: true}, // scanner: arbitrary targets use self-signed certs
 		)
 	} else {
 		conn, err = net.DialTimeout("tcp", addr, timeout)
