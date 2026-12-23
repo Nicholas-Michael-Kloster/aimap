@@ -1,4 +1,4 @@
-# Maintainer: Nicholas Kloster <security@d5data.ai>
+# Maintainer: Nicholas Michael Kloster <ablation@nuclide-research.com>
 
 pkgname=aimap
 pkgver=1.9.21
@@ -6,7 +6,7 @@ pkgrel=1
 groups=('blackarch' 'blackarch-scanner' 'blackarch-recon' 'blackarch-networking')
 pkgdesc='Security scanner for AI and ML infrastructure. 120 fingerprints + 50 deep enumerators across LLM runtimes, vector databases, model servers, agent platforms, observability stacks, AI safety/guardrails, medical AI, and voice/audio AI. Surfaces unauthenticated services, exposed credentials, PII, and claimable admin states.'
 arch=('x86_64' 'aarch64')
-url='https://github.com/Nicholas-Kloster/aimap'
+url='https://github.com/Nicholas-Michael-Kloster/aimap'
 license=('MIT')
 makedepends=('go')
 source=("$pkgname-$pkgver.tar.gz::https://github.com/Nicholas-Kloster/aimap/archive/v$pkgver.tar.gz")

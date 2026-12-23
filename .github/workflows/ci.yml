@@ -35,7 +35,7 @@ jobs:
       - name: Verify -version reports const
         run: |
           ACTUAL=$(./aimap -version)
-          EXPECTED="aimap $(grep -oE 'const Version = "[^"]+"' version.go | grep -oE '"[^"]+"' | tr -d '"')"
+          EXPECTED="aimap $(grep -oE 'const Version = "[^"]+"' internal/aimap/version.go | grep -oE '"[^"]+"' | tr -d '"')"
           if [ "$ACTUAL" != "$EXPECTED" ]; then
             echo "FAIL: -version output ($ACTUAL) does not match version.go ($EXPECTED)"
             exit 1
