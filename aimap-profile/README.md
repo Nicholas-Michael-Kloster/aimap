@@ -1,6 +1,6 @@
 # aimap-profile
 
-**Target profiling + classification + disclosure-routing** for security research workflows. Complementary to [aimap](../aimap/) — where aimap fingerprints specific AI/ML services on a target, `aimap-profile` answers the questions **before** and **around** the scan:
+**Target profiling + classification + disclosure-routing** for security research workflows. Complementary to [aimap](../aimap/) - where aimap fingerprints specific AI/ML services on a target, `aimap-profile` answers the questions **before** and **around** the scan:
 
 - What is this target? (identity, WHOIS, ASN, TLS)
 - What category? (personal / institutional / commercial / research / honeypot)
@@ -43,10 +43,10 @@ Requires `nmap`, `dig`, `whois`, `openssl` in PATH.
 ## Usage
 
 ```bash
-# Fast mode — passive only (Shodan + CT + DNS + web GET). No nmap.
+# Fast mode - passive only (Shodan + CT + DNS + web GET). No nmap.
 ./aimap_profile.py --target 203.0.113.68 --mode fast
 
-# Full mode — adds nmap top-100 + CT apex enumeration. Use with written authorization.
+# Full mode - adds nmap top-100 + CT apex enumeration. Use with written authorization.
 ./aimap_profile.py --target kumari.ai --mode full -v -o kumari.json
 ```
 
@@ -55,18 +55,18 @@ Requires `nmap`, `dig`, `whois`, `openssl` in PATH.
 Single JSON blob with sections:
 
 ```
-meta              — tool version, mode, elapsed time
-identity          — rdns, forward_dns, resolved_ip, whois
-surface_passive   — Shodan: ports, vulns, services
-surface_active    — nmap (full mode only): ports + service/version
-discrepancy       — honeypot_score, verdict, signals (active vs passive delta)
-classification    — primary_category, all_hits, ethics_flags
-adjacency         — ptr_sweep (/29), ct_namespaces (full mode)
-web_surface       — probes with title/generator/embedded/secret_candidates
-disclosure        — security_txt, mx_checks, whois_abuse_hint
+meta              - tool version, mode, elapsed time
+identity          - rdns, forward_dns, resolved_ip, whois
+surface_passive   - Shodan: ports, vulns, services
+surface_active    - nmap (full mode only): ports + service/version
+discrepancy       - honeypot_score, verdict, signals (active vs passive delta)
+classification    - primary_category, all_hits, ethics_flags
+adjacency         - ptr_sweep (/29), ct_namespaces (full mode)
+web_surface       - probes with title/generator/embedded/secret_candidates
+disclosure        - security_txt, mx_checks, whois_abuse_hint
 ```
 
-## Example 1 — honeypot detection (203.0.113.224)
+## Example 1 - honeypot detection (203.0.113.224)
 
 `aimap-profile` detects impossible service combinations (GlobalProtect + Ivanti + FortiGate cert issuer with `*.asusrouter.com` subject):
 
@@ -81,9 +81,9 @@ disclosure        — security_txt, mx_checks, whois_abuse_hint
 }
 ```
 
-~10 seconds. Active nmap alone returns "all filtered" — the Shodan passive fingerprint is what reveals the deception.
+~10 seconds. Active nmap alone returns "all filtered" - the Shodan passive fingerprint is what reveals the deception.
 
-## Example 2 — HIPAA-adjacent classification (203.0.113.68)
+## Example 2 - HIPAA-adjacent classification (203.0.113.68)
 
 Auto-flags `clinical_hipaa` primary category, surfaces ethics constraints, and PTR-sweeps the /29 to reveal adjacent cluster members:
 
@@ -92,9 +92,9 @@ Auto-flags `clinical_hipaa` primary category, surfaces ethics constraints, and P
   "primary_category": "clinical_hipaa",
   "all_hits": ["clinical_hipaa", "education", "research_lab"],
   "ethics_flags": [
-    "HIPAA-adjacent network — no active probing of clinical systems",
-    "Educational institution — CFAA exposure; prefer institutional CSIRT disclosure",
-    "Research lab / HPC — likely shared multi-user; scope carefully"
+    "HIPAA-adjacent network - no active probing of clinical systems",
+    "Educational institution - CFAA exposure; prefer institutional CSIRT disclosure",
+    "Research lab / HPC - likely shared multi-user; scope carefully"
   ]
 },
 "adjacency": {
@@ -155,4 +155,4 @@ MIT (same as aimap).
 
 ## Maintainer
 
-`security@d5data.ai` — Nicholas Michael Kloster / NuClide.
+`security@d5data.ai` - Nicholas Michael Kloster / NuClide.

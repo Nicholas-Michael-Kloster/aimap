@@ -209,7 +209,7 @@ aimap does not authenticate to services, submit forms, POST data, execute exploi
 
 # Related tools
 
-- [BARE](https://github.com/Nicholas-Michael-Kloster/BARE) — offline semantic exploit-module ranking over scanner findings
+- [BARE](https://github.com/Nicholas-Michael-Kloster/BARE) - offline semantic exploit-module ranking over scanner findings
 
 # License
 
